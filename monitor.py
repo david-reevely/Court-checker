@@ -632,15 +632,21 @@ def main():
     if sheet_reporters is None and not sheet_err:
         print("  (watchlist page not configured: COURTS_EXPORT_URL / COURTS_EXPORT_TOKEN unset)")
     if sheet_reporters:
-        sheet_emails = {r["email"] for r in sheet_reporters}
-        # Someone on the page supersedes an old file with the same address, so
-        # they never get two digests. (If the page's export fails, the file
-        # still runs as a fallback, because sheet_reporters is None then.)
+        file_emails = {r["email"].lower() for r in reporters if r["email"]}
+        # A page entry supersedes a file with the same address, so nobody gets
+        # two digests, but only once it actually has companies on it. An empty
+        # page entry (e.g. someone opened the page and clicked Save settings)
+        # must never silence a file that has a real list. If the export fails,
+        # files run as a fallback, because sheet_reporters is None then.
+        sheet_emails = {r["email"] for r in sheet_reporters if r["companies"]}
         for r in reporters:
             if r["email"].lower() in sheet_emails:
                 print(f"  {r['label']}: superseded by {r['email']}'s watchlist page entry")
         reporters = [r for r in reporters if r["email"].lower() not in sheet_emails]
         for r in sheet_reporters:
+            if not r["companies"] and r["email"] in file_emails:
+                print(f"  watchlist page ({r['email']}): empty, so their file is used instead")
+                continue
             prefix = f"sheet:{r['email']}"
             reporters.append({
                 "label": f"watchlist page ({r['email']})",
