@@ -3,112 +3,189 @@
 <head>
 <base target="_top">
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --paper: #ffffff;
+    --ink: #1c2127;
+    --graphite: #59626d;
+    --rule: #dadde1;
+    --wash: #f0f6f5;
+    --brand: #009991;        /* The Logic's teal: logo, focus outline, Test rule */
+    --accent: #00756f;       /* deeper teal for buttons and links (5.6:1 on white) */
+    --accent-dark: #005c57;
+    --caution: #8a5300;
+    --error: #a12622;
+    --done: #2e6b3e;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; color: #1a1a1a; background: #f5f5f3; padding: 2rem 1rem 4rem; }
-  .container { max-width: 680px; margin: 0 auto; }
-  h1 { font-size: 22px; font-weight: 500; margin-bottom: 0.25rem; }
-  .subtitle { color: #666; font-size: 15px; margin-bottom: 1rem; }
-  .whoami { font-size: 13px; color: #888; margin: 0.5rem 0 1.5rem; }
-  .card { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
-  .section-heading { font-size: 13px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .section-heading .count { text-transform: none; letter-spacing: 0; font-weight: 400; }
-  label.field-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
-  input[type="text"] { width: 100%; border: 0.5px solid #ccc; border-radius: 8px; padding: 8px 12px; font-size: 15px; font-family: inherit; outline: none; transition: border-color 0.15s; background: #fff; color: inherit; }
-  input[type="text"]:focus { border-color: #555; }
-  .field { margin-bottom: 1.25rem; }
-  .hint { font-size: 13px; color: #888; margin-top: 4px; }
-  .choice { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin-bottom: 8px; cursor: pointer; }
-  .choice input { margin-top: 5px; flex-shrink: 0; }
-  .choice small { display: block; color: #888; font-size: 13px; }
+  body { font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--paper); padding: 40px 16px 120px; }
+  .page { max-width: 640px; margin: 0 auto; }
 
-  .btn { background: none; border: 0.5px solid #ccc; border-radius: 8px; padding: 7px 14px; font-size: 14px; cursor: pointer; color: #444; font-family: inherit; }
-  .btn:hover { background: #f5f5f3; }
-  .btn-primary { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
-  .btn-primary:hover { background: #333; }
-  .btn:disabled { opacity: 0.5; cursor: default; }
-  .btn-link { background: none; border: none; color: #888; font-size: 13px; cursor: pointer; padding: 2px 4px; font-family: inherit; }
-  .btn-link:hover { color: #c00; }
-  .remove-btn { background: none; border: none; color: #aaa; cursor: pointer; font-size: 18px; line-height: 1; padding: 4px 6px; border-radius: 6px; flex-shrink: 0; }
-  .remove-btn:hover { color: #c00; background: #fef0f0; }
+  /* Header */
+  header { margin-bottom: 40px; }
+  .brand-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  .logo { display: block; height: 28px; width: auto; }
+  .masthead { border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 16px; }
+  h1 { font-family: var(--serif); font-size: 32px; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; }
+  .whoami { font-size: 14px; color: var(--graphite); }
+  .lede { font-size: 17px; color: var(--ink); max-width: 36em; }
 
-  .company { border-top: 0.5px solid #eee; padding: 12px 0; }
-  .company:first-child { border-top: none; padding-top: 0; }
-  .company-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .company-name { font-weight: 500; }
-  .term { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-top: 4px; }
-  .term-text { font-family: "SF Mono", "Fira Code", monospace; font-size: 13px; word-break: break-word; }
-  .badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px; padding: 1px 6px; flex-shrink: 0; }
-  .badge.contains { background: #eef3fb; color: #2a5599; }
-  .badge.exact { background: #f3eefb; color: #5a3a99; }
-  .empty { color: #888; font-size: 14px; }
+  h2 { font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.2; }
+  section { margin-bottom: 48px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+  .meter { font-size: 14px; color: var(--graphite); white-space: nowrap; }
+  .meter.near { color: var(--caution); }
 
-  .term-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: center; margin-top: 8px; }
-  .search-type { display: flex; border: 0.5px solid #ccc; border-radius: 8px; overflow: hidden; }
-  .search-type button { padding: 7px 12px; cursor: pointer; color: #555; background: #fff; border: none; font-size: 13px; font-family: inherit; }
-  .search-type button.on { background: #1a1a1a; color: #fff; }
-  .test-result { grid-column: 1 / -1; font-size: 13px; color: #555; background: #f9f9f7; border-radius: 8px; padding: 8px 10px; display: none; }
-  .test-result.show { display: block; }
-  .test-result .warn { color: #8a5a00; margin-top: 4px; }
-  .test-result ul { margin: 4px 0 0 18px; }
+  /* Paused banner */
+  .paused { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #fbf4e6; border-left: 4px solid var(--caution); padding: 12px 16px; margin-bottom: 32px; font-size: 15px; }
 
-  .type-legend { font-size: 13px; color: #777; background: #f9f9f7; border-radius: 8px; padding: 0.75rem 1rem; margin-top: 1rem; }
-  .type-legend strong { color: #444; }
-  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+  /* Watchlist */
+  .company { border-top: 1px solid var(--rule); padding: 16px 0; }
+  .company:last-of-type { border-bottom: 1px solid var(--rule); }
+  .company-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .company-name { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+  .terms { list-style: none; margin-top: 4px; }
+  .terms li { display: flex; align-items: baseline; gap: 12px; padding: 4px 0; font-size: 15px; }
+  .term-text { overflow-wrap: anywhere; }
+  .term-kind { color: var(--graphite); font-size: 14px; white-space: nowrap; }
+  .terms .quiet { margin-left: auto; }
+  .empty { padding: 24px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--graphite); }
 
-  .notice { border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 1.5rem; display: none; }
-  .notice.show { display: block; }
-  .notice.ok { background: #eef7ee; color: #1f5f1f; }
-  .notice.err { background: #fdf0ef; color: #8a1f1a; }
-  .loading { color: #888; font-size: 14px; }
+  /* Buttons */
+  button { font-family: inherit; font-size: 15px; cursor: pointer; }
+  .primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 4px; padding: 9px 18px; font-weight: 500; }
+  .primary:hover { background: var(--accent-dark); }
+  .secondary { background: var(--paper); color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 8px 14px; }
+  .secondary:hover { background: var(--wash); }
+  .quiet { background: none; border: none; color: var(--graphite); font-size: 14px; padding: 2px 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+  .quiet:hover { color: var(--error); text-decoration-color: currentColor; }
+  .link { background: none; border: none; color: var(--accent); padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  /* Add form */
+  .add-open { margin-top: 16px; }
+  .add-form { margin-top: 16px; padding: 24px; background: var(--wash); border-radius: 4px; }
+  .add-form[hidden] { display: none; }
+  .add-form h3 { font-family: var(--serif); font-size: 20px; font-weight: 500; margin-bottom: 16px; }
+  label.field-label, legend.field-label { display: block; font-weight: 500; font-size: 15px; margin-bottom: 4px; }
+  .hint { font-size: 14px; color: var(--graphite); margin-bottom: 8px; max-width: 36em; }
+  input[type="text"] { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #b9bfc6; border-radius: 4px; padding: 8px 10px; }
+  input[type="text"]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(0, 153, 145, 0.3); }
+  .field { margin-bottom: 24px; }
+  fieldset { border: none; min-width: 0; }
+  fieldset.setting { border-top: 1px solid var(--rule); }
+  legend.field-label { float: left; width: 100%; }
+  legend.field-label + * { clear: both; }
+  input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); }
+
+  .term-row { padding: 16px 0; border-top: 1px solid var(--rule); }
+  .term-row:first-of-type { border-top: none; padding-top: 0; }
+  .term-line { display: flex; gap: 8px; align-items: center; }
+  .term-line input { flex: 1; min-width: 0; }
+  .kind { display: flex; gap: 20px; margin-top: 8px; font-size: 15px; flex-wrap: wrap; }
+  .kind label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .kind-help { font-size: 14px; color: var(--graphite); margin-top: 4px; }
+
+  /* The one memorable thing: what a term would catch, set like the court's party index */
+  .catch { margin-top: 12px; background: var(--paper); border-left: 3px solid var(--brand); padding: 12px 16px; }
+  .catch[hidden] { display: none; }
+  .catch-count { font-size: 14px; color: var(--graphite); margin-bottom: 6px; }
+  .catch ol { list-style: none; }
+  .catch li { font-family: var(--serif); font-size: 17px; line-height: 1.45; padding: 2px 0; border-bottom: 1px dotted var(--rule); overflow-wrap: anywhere; }
+  .catch li:last-child { border-bottom: none; }
+  .catch .warn { margin-top: 8px; font-size: 14px; color: var(--caution); }
+
+  .form-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
+  /* Settings */
+  .setting { padding: 16px 0; border-top: 1px solid var(--rule); }
+  .setting:last-child { border-bottom: 1px solid var(--rule); }
+  .choice { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; cursor: pointer; }
+  .choice input { margin-top: 4px; flex-shrink: 0; accent-color: var(--accent); }
+  .choice small { display: block; color: var(--graphite); font-size: 14px; }
+  .saved { font-size: 14px; color: var(--done); margin-left: 8px; opacity: 0; transition: opacity 0.2s; }
+  .saved.show { opacity: 1; }
+
+  /* About */
+  details { border-top: 1px solid var(--rule); padding: 12px 0; }
+  details:last-child { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; font-weight: 500; }
+  details p { margin-top: 8px; max-width: 36em; color: var(--ink); font-size: 15px; }
+
+  /* Status line, always on screen */
+  .status { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; background: var(--ink); color: #fff; border-radius: 4px; padding: 10px 16px; font-size: 15px; display: flex; gap: 16px; align-items: center; max-width: calc(100vw - 32px); box-shadow: 0 4px 16px rgba(28, 33, 39, 0.25); }
+  .status.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .status.err { background: var(--error); }
+  .status .link { color: #fff; }
+  .loading { color: var(--graphite); }
 
   @media (max-width: 520px) {
-    .term-row { grid-template-columns: 1fr auto; }
-    .term-row .test-btn { grid-column: 1; justify-self: start; }
+    body { padding-top: 24px; }
+    h1 { font-size: 26px; }
+    .add-form { padding: 16px; margin-left: -16px; margin-right: -16px; border-radius: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .status, .saved { transition: none; }
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>Ontario Courts Monitor</h1>
-  <p class="subtitle">This tool runs a daily search of new civil court case filings in Toronto. The Ontario government is making its court records more available online; it has started with Toronto cases, which covers a lot of useful ground. The tool searches only civil filings in Toronto, and only reports on NEW CASES, not new filings in existing cases. Particular filings, such as statements of claim, are not available online (though the website has features that make it look as though they eventually might be). You'll have to request them by either going to the courthouse or by phoning or emailing the clerk.</p>
-  <p class="subtitle">Add the companies and institutions you want to track below. Changes save straight away and take effect on the next morning's run. You'll get one email each weekday morning: new cases if there are any, otherwise a short "nothing new" note. Questions or problems: ask David.</p>
-  <p class="whoami" id="whoami"></p>
-
-  <div class="notice" id="notice" role="status"></div>
-
+<div class="page">
+  <header>
+    <div class="brand-bar">
+      <svg class="logo" viewBox="0 0 201 44" role="img" aria-label="The Logic" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.5 23.5C1.6 23.5 0 21.9 0 20V3.5C0 1.6 1.6 0 3.5 0C5.4 0 7 1.6 7 3.5V20C7 22 5.4 23.5 3.5 23.5ZM3.5 43.7C1.6 43.7 0 42.1 0 40.2V30.1C0 28.2 1.6 26.6 3.5 26.6C5.4 26.6 7 28.2 7 30.1V40.2C7 42.1 5.4 43.7 3.5 43.7ZM13.2 20.2C15.1 20.2 16.7 21.8 16.7 23.7V40.2C16.7 42.1 15.1 43.7 13.2 43.7C11.3 43.7 9.7 42.1 9.7 40.2V23.7C9.7 21.7 11.3 20.2 13.2 20.2ZM13.2 0C15.1 0 16.7 1.6 16.7 3.5V13.6C16.7 15.5 15.1 17.1 13.2 17.1C11.3 17.1 9.7 15.5 9.7 13.6V3.5C9.7 1.6 11.3 0 13.2 0ZM23.1 43.7C21.2 43.7 19.6 42.1 19.6 40.2V34.1C19.6 32.2 21.2 30.6 23.1 30.6C25 30.6 26.6 32.2 26.6 34.1V40.2C26.6 42.1 25 43.7 23.1 43.7ZM32.7 43.7C30.8 43.7 29.2 42.1 29.2 40.2V30.1C29.2 28.2 30.8 26.6 32.7 26.6C34.6 26.6 36.2 28.2 36.2 30.1V40.2C36.2 42.1 34.6 43.7 32.7 43.7Z" fill="#009991"/>
+        <path d="M177.6 20.7999C177.6 20.9999 177.5 21.0999 177.5 21.1999C177.2 21.9999 176.4 22.3999 175.7 21.9999C175 21.5999 174.3 21.0999 173.6 20.6999C173.4 20.5999 173.2 20.3999 173 20.2999L172.9 20.3999C173 20.5999 173.1 20.6999 173.2 20.8999C174 22.0999 174.3 23.3999 174 24.7999C173.6 26.6999 172.5 27.7999 170.8 28.3999C169 28.9999 167.2 29.0999 165.3 28.8999C164.9 28.7999 164.4 28.8999 163.9 28.9999C163.2 29.1999 162.8 29.7999 162.8 30.3999C162.8 30.9999 163.2 31.5999 163.9 31.6999C164.5 31.7999 165.2 31.9999 165.9 31.9999C167.9 32.0999 169.9 31.9999 171.9 32.0999C174.7 32.1999 176.7 34.3999 176.6 37.1999C176.5 39.1999 175.5 40.6999 174 41.7999C172.1 43.1999 169.8 43.6999 167.5 43.6999C166 43.6999 164.5 43.5999 163.1 43.1999C162.4 42.9999 161.7 42.6999 161.1 42.2999C159.4 41.2999 158.8 38.7999 160.9 37.1999C161.6 36.6999 162.4 36.2999 163.2 35.7999C163.3 35.6999 163.5 35.5999 163.7 35.4999C163.2 35.2999 162.8 35.1999 162.4 35.0999C161.2 34.5999 160.4 33.7999 160.2 32.3999C160.1 31.2999 160.6 30.3999 161.4 29.6999C162.1 29.0999 162.9 28.6999 163.8 28.5999C163.9 28.5999 163.9 28.5999 164 28.4999C164 28.4999 164.1 28.3999 164.2 28.3999C164 28.2999 163.9 28.1999 163.8 28.1999C161.2 26.9999 160.5 24.0999 161.6 21.8999C162.3 20.5999 163.4 19.6999 164.8 19.1999C166.2 18.6999 167.7 18.5999 169.1 18.6999C170.2 18.7999 171.2 18.9999 172.2 19.4999C173.1 19.8999 174 19.9999 175 19.4999L175.9 19.1999C177.1 18.7999 177.8 19.1999 178.1 20.3999L177.6 20.7999ZM168 35.2999C166.9 35.3999 165.9 35.4999 164.9 35.5999C164.6 35.5999 164.2 35.6999 163.9 35.8999C162.8 36.5999 162.6 37.6999 162.7 38.7999C162.8 40.5999 163.9 41.6999 165.4 42.3999C166.9 43.0999 168.5 43.0999 170.1 42.7999C171.7 42.4999 172.7 41.4999 173.2 39.9999C174 37.8999 173 35.9999 170.9 35.5999C169.9 35.4999 168.9 35.3999 168 35.2999ZM170.5 23.7999C170.5 22.5999 170.3 21.5999 169.8 20.5999C168.8 18.7999 166.4 18.6999 165.2 20.2999C164 21.9999 163.9 25.1999 165 26.9999C166.1 28.6999 168.3 28.7999 169.5 27.1999C170.3 26.2999 170.5 24.9999 170.5 23.7999ZM84.6998 35.1999H77.4998C77.4998 35.1999 77.4998 35.0999 77.3998 35.0999C77.4998 34.9999 77.5998 34.8999 77.7998 34.8999C78.1998 34.7999 78.4998 34.6999 78.8998 34.4999C79.2998 34.2999 79.4998 33.9999 79.4998 33.5999V14.8999C79.4998 14.3999 79.2998 13.9999 78.8998 13.7999C78.5998 13.5999 78.2998 13.4999 77.8998 13.2999C77.6998 13.1999 77.5998 12.9999 77.8998 12.8999C79.5998 12.0999 81.0998 11.4999 82.7998 10.6999H82.9998V22.2999H83.0998C83.2998 22.0999 83.3998 21.7999 83.5998 21.5999C85.0998 19.7999 86.8998 18.6999 89.3998 18.8999C90.7998 18.9999 91.9998 19.8999 92.2998 21.1999C92.5998 22.1999 92.6998 23.2999 92.6998 24.3999C92.7998 27.3999 92.6998 30.3999 92.6998 33.4999C92.6998 34.3999 92.8998 34.5999 93.7998 34.7999C93.9998 34.8999 94.2998 34.8999 94.4998 34.8999C94.5998 34.8999 94.6998 34.9999 94.6998 35.0999C94.5998 35.0999 94.4998 35.1999 94.3998 35.1999H87.4998C87.3998 35.1999 87.1998 35.0999 87.0998 34.9999C87.1998 34.8999 87.3998 34.7999 87.4998 34.6999H87.8998C88.9998 34.3999 89.2998 34.2999 89.2998 33.1999V25.6999C89.2998 24.5999 89.2998 23.5999 88.7998 22.5999C88.3998 21.7999 87.6998 21.2999 86.6998 21.1999C85.3998 21.0999 84.2998 21.2999 83.3998 22.3999C83.1998 22.6999 82.9998 23.0999 82.9998 23.3999V33.7999C82.9998 34.3999 83.2998 34.6999 83.9998 34.7999C84.1998 34.7999 84.3998 34.7999 84.5998 34.8999C84.6998 34.8999 84.6998 34.9999 84.6998 35.1999C84.7998 35.1999 84.7998 35.0999 84.6998 35.1999ZM52.2998 10.4999C55.2998 11.1999 58.2998 10.9999 61.1998 10.9999H69.0998C70.5998 10.9999 71.9998 10.9999 73.4998 10.8999C74.2998 10.8999 74.9998 10.5999 75.7998 10.4999C76.0998 10.3999 76.2998 10.4999 76.3998 10.7999C76.6998 12.5999 76.9998 14.3999 77.2998 16.0999C77.2998 16.2999 77.3998 16.4999 77.3998 16.5999C77.3998 16.7999 77.3998 16.8999 77.2998 17.0999C77.1998 16.9999 76.9998 16.8999 76.8998 16.7999C76.2998 15.8999 75.7998 14.8999 75.1998 13.9999C74.3998 12.7999 73.3998 11.7999 71.8998 11.6999C71.2998 11.5999 70.5998 11.5999 69.9998 11.5999H66.9998C66.6998 11.5999 66.5998 11.6999 66.5998 11.9999V30.6999C66.5998 31.2999 66.6998 31.9999 66.6998 32.5999C66.7998 33.2999 67.1998 33.8999 67.7998 34.1999L69.5998 34.7999C69.7998 34.8999 69.9998 34.9999 70.0998 35.0999C69.8998 35.1999 69.6998 35.2999 69.4998 35.2999H58.4998C58.3998 35.2999 58.2998 35.1999 58.1998 35.1999C58.2998 35.0999 58.3998 34.9999 58.4998 34.9999C58.8998 34.8999 59.3998 34.7999 59.7998 34.6999C60.4998 34.4999 61.0998 34.0999 61.4998 33.5999C61.6998 33.3999 61.7998 33.0999 61.7998 32.7999C61.8998 31.9999 61.9998 31.2999 61.9998 30.4999V26.8999C61.9998 21.9999 61.9998 17.1999 62.0998 12.2999C62.0998 11.8999 61.9998 11.6999 61.5998 11.6999C60.1998 11.7999 58.7998 11.7999 57.3998 11.7999C55.7998 11.8999 54.5998 12.5999 53.7998 13.7999C53.0998 14.7999 52.3998 15.8999 51.6998 16.9999L51.3998 17.2999C51.3998 17.1999 51.2998 16.9999 51.2998 16.8999C51.5998 14.7999 51.9998 12.7999 52.2998 10.6999V10.4999ZM117.8 34.9999C117.9 34.8999 118.1 34.7999 118.2 34.6999C118.9 34.4999 119.5 34.2999 120.2 33.9999C120.8 33.7999 121.1 33.2999 121.2 32.6999C121.3 31.5999 121.5 30.3999 121.5 29.2999C121.6 24.4999 121.6 19.5999 121.6 14.7999C121.6 14.1999 121.5 13.6999 121.4 13.1999C121.2 12.1999 120.5 11.7999 119.7 11.4999C119.3 11.2999 118.9 11.2999 118.5 11.1999C118.4 11.1999 118.3 10.9999 118.1 10.8999C118.2 10.7999 118.4 10.6999 118.5 10.6999H129.4C129.5 10.6999 129.6 10.7999 129.8 10.8999C129.7 10.9999 129.6 11.0999 129.5 11.0999C128.8 11.2999 128.1 11.4999 127.5 11.7999C126.6 12.2999 126.3 13.0999 126.3 14.0999C126.3 15.6999 126.2 17.3999 126.2 18.9999V30.1999C126.2 30.9999 126.3 31.8999 126.4 32.6999C126.5 33.6999 126.7 33.8999 127.7 34.1999C129.4 34.6999 131 34.5999 132.7 34.4999C134.2 34.3999 135.7 34.0999 137.1 33.2999C138.5 32.4999 139.5 31.1999 140.2 29.7999C140.5 29.2999 140.7 28.6999 141 28.1999L141.3 27.8999C141.3 27.9999 141.4 28.1999 141.4 28.2999L140.8 31.8999C140.6 32.8999 140.4 33.9999 140.3 34.9999H118.1C117.9 35.0999 117.9 35.0999 117.8 34.9999ZM142.2 26.9999C142.1 23.0999 144.8 19.5999 148.7 18.8999C152.8 18.0999 156.7 20.1999 158 23.9999C159.7 28.8999 156.9 34.1999 151.9 35.1999C148.2 35.9999 144.1 33.6999 142.7 30.0999C142.4 29.1999 142.2 28.0999 142.2 26.9999ZM154.7 26.4999C154.6 25.8999 154.5 24.7999 154.3 23.6999C154 22.3999 153.5 21.0999 152.5 20.0999C151.3 18.9999 149.5 18.8999 148.3 20.0999C147.5 20.8999 147 21.8999 146.7 22.9999C146 25.2999 146 27.6999 146.4 30.0999C146.6 31.1999 147 32.2999 147.6 33.2999C148.8 35.0999 151.3 35.5999 152.9 33.5999C153.1 33.2999 153.4 32.8999 153.5 32.5999C154.4 30.7999 154.6 28.8999 154.7 26.4999ZM109.5 24.3999H99.4998C99.0998 24.3999 98.9998 24.4999 98.9998 24.8999C98.9998 26.5999 99.1998 28.2999 100.1 29.7999C101.9 32.8999 106.1 33.5999 108.7 31.1999C109 30.8999 109.2 30.4999 109.5 30.0999L109.8 29.7999C109.8 29.7999 109.9 29.7999 109.9 29.8999C109.9 30.0999 109.9 30.1999 109.8 30.3999C109 33.1999 106.4 35.5999 103.1 35.4999C99.2998 35.3999 96.4998 32.6999 95.6998 29.0999C95.1998 26.7999 95.3998 24.4999 96.6998 22.4999C98.3998 19.6999 101.3 18.4999 104.5 19.0999C106.4 19.3999 107.9 20.2999 108.9 21.9999C109.3 22.4999 109.6 23.5999 109.5 24.3999ZM98.9998 23.7999H101.3C102.3 23.7999 103.3 23.7999 104.3 23.6999C105.1 23.6999 105.4 23.2999 105.4 22.4999C105.4 21.8999 105.3 21.2999 105 20.7999C104.3 19.2999 102.4 18.7999 101.2 19.7999C99.9998 20.7999 99.3998 22.1999 98.9998 23.7999ZM189.5 25.9999C189.5 27.4999 189.8 28.9999 190.7 30.3999C191.9 32.1999 193.7 32.7999 195.9 32.5999C197.7 32.3999 199.1 31.5999 200 30.1999C200.1 30.0999 200.2 30.0999 200.3 29.9999C200.3 30.0999 200.4 30.1999 200.3 30.2999C199.5 32.6999 197.5 34.8999 194.8 35.3999C191.6 35.8999 189 34.7999 187.2 31.9999C185.2 28.8999 185.5 24.3999 187.9 21.5999C189.9 19.2999 192.4 18.4999 195.4 18.9999C196.8 19.1999 198 19.6999 199 20.6999C199.6 21.2999 199.9 21.9999 199.9 22.7999C200 23.6999 199.4 24.5999 198.6 24.8999C197.8 25.1999 196.8 24.9999 196.3 24.3999C196 24.0999 195.8 23.6999 196 23.1999C196.3 22.2999 196.2 21.4999 195.9 20.5999C195.4 19.3999 193.9 18.8999 192.6 19.5999C191.5 20.0999 190.9 20.9999 190.4 21.9999C189.7 23.1999 189.5 24.4999 189.5 25.9999ZM181.1 14.2999C182.3 14.2999 183.2 15.1999 183.2 16.3999C183.2 17.5999 182.2 18.5999 181.1 18.5999C179.9 18.5999 179 17.5999 179 16.3999C179 15.1999 179.9 14.2999 181.1 14.2999ZM179.5 21.3999L183 20.1999C183 20.1999 183.1 28.5999 183.1 33.2999C183.1 34.2999 183.7 34.6999 184.5 34.7999C184.8 34.7999 185.2 34.6999 185.3 35.1999H177.4L177.3 35.0999L177.6 34.7999C177.9 34.6999 178.2 34.6999 178.5 34.5999C179.3 34.3999 179.6 33.9999 179.6 33.1999L179.5 21.3999Z" fill="#000000"/>
+      </svg>
+      <span class="whoami" id="whoami"></span>
+    </div>
+    <div class="masthead">
+      <h1>Courts monitor</h1>
+    </div>
+    <p class="lede">Each weekday morning you get one email listing new civil cases filed in Toronto that name a company on your list. If nothing new turns up, the email says so.</p>
+  </header>
   <div id="app"><p class="loading">Loading your watchlist…</p></div>
 </div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
 
 <script>
   let state = null;
-  let busy = false;
+  let addOpen = null;   // remembers whether the add form was open across re-renders
 
   // ── Server calls ─────────────────────────────────────────────────────────
-  function call(fn, args, onDone) {
+  function call(fn, args, onDone, onFail) {
     setBusy(true);
     const runner = google.script.run
       .withSuccessHandler(function (result) { setBusy(false); onDone && onDone(result); })
-      .withFailureHandler(function (err) { setBusy(false); notify(cleanErr(err), 'err'); });
+      .withFailureHandler(function (err) { setBusy(false); onFail ? onFail(cleanErr(err)) : say(cleanErr(err), { error: true }); });
     runner[fn].apply(runner, args || []);
   }
-
   function cleanErr(err) {
     const msg = (err && err.message) ? err.message : String(err);
     return msg.replace(/^Exception:\s*/, '');
   }
-
   function setBusy(b) {
-    busy = b;
-    document.querySelectorAll('button[data-busy]').forEach(function (el) { el.disabled = b; });
+    document.querySelectorAll('[data-busy]').forEach(function (n) { n.disabled = b; });
   }
 
-  function notify(text, kind) {
-    const n = document.getElementById('notice');
-    n.textContent = text;
-    n.className = 'notice show ' + (kind || 'ok');
-    if (kind !== 'err') setTimeout(function () { n.className = 'notice'; }, 4000);
+  let statusTimer = null;
+  function say(text, opts) {
+    opts = opts || {};
+    const s = document.getElementById('status');
+    s.textContent = '';
+    s.appendChild(el('span', { text: text }));
+    if (opts.undo) s.appendChild(el('button', { class: 'link', type: 'button', text: 'Undo', onclick: function () { hideStatus(); opts.undo(); } }));
+    s.className = 'status show' + (opts.error ? ' err' : '');
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(hideStatus, opts.error || opts.undo ? 9000 : 4000);
   }
+  function hideStatus() { document.getElementById('status').className = 'status'; }
 
   // ── DOM helper (text only, never innerHTML with user data) ─────────────────
   function el(tag, attrs, children) {
@@ -117,173 +194,250 @@
       if (k === 'text') node.textContent = attrs[k];
       else if (k === 'class') node.className = attrs[k];
       else if (k.indexOf('on') === 0) node.addEventListener(k.slice(2), attrs[k]);
-      else node.setAttribute(k, attrs[k]);
+      else if (attrs[k] === true) node.setAttribute(k, '');
+      else if (attrs[k] !== false && attrs[k] != null) node.setAttribute(k, attrs[k]);
     });
     (children || []).forEach(function (c) { if (c) node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return node;
   }
 
+  // Ends a status message with a full stop unless the name already has one (BCE INC.).
+  function stop(text) { return /[.!?]$/.test(text) ? text : text + '.'; }
+
+  const KIND = { contains: 'any name containing this', exact: 'this exact name' };
+
   // ── Render ───────────────────────────────────────────────────────────────
   function render(s) {
     state = s;
-    document.getElementById('whoami').textContent = 'Signed in as ' + s.email;
+    if (addOpen === null) addOpen = !s.companies.length;
+    document.getElementById('whoami').textContent = s.email;
     const app = document.getElementById('app');
     app.textContent = '';
-    app.appendChild(renderSettings(s));
+    if (s.paused) app.appendChild(renderPaused());
     app.appendChild(renderList(s));
-    app.appendChild(renderAdd(s));
-    setBusy(false);
+    app.appendChild(renderSettings(s));
+    app.appendChild(renderAbout());
   }
 
-  function renderSettings(s) {
-    const nameInput = el('input', { type: 'text', id: 'name', value: s.name, maxlength: '100' });
-    const paused = el('input', { type: 'checkbox', id: 'paused' });
-    paused.checked = s.paused;
-    const modeBaseline = el('input', { type: 'radio', name: 'mode', value: 'baseline' });
-    const modeFull = el('input', { type: 'radio', name: 'mode', value: 'full' });
-    (s.mode === 'full' ? modeFull : modeBaseline).checked = true;
-
-    const save = el('button', { class: 'btn btn-primary', 'data-busy': '1', text: s.isNew ? 'Save and start' : 'Save settings',
-      onclick: function () {
-        call('saveSettings', [{ name: nameInput.value, paused: paused.checked,
-          mode: modeFull.checked ? 'full' : 'baseline' }], function (r) { render(r); notify('Settings saved.'); });
-      } });
-
-    return el('div', { class: 'card' }, [
-      el('div', { class: 'section-heading' }, [el('span', { text: 'Your settings' })]),
-      el('div', { class: 'field' }, [
-        el('label', { class: 'field-label', for: 'name', text: 'Your name' }), nameInput,
-        el('p', { class: 'hint', text: 'Used to greet you in the daily email. It goes to ' + s.email + '.' }),
-      ]),
-      el('div', { class: 'field' }, [
-        el('label', { class: 'field-label', text: 'When you add a company' }),
-        el('label', { class: 'choice' }, [modeBaseline, el('span', {}, ['Just start watching',
-          el('small', { text: 'Cases already open are noted quietly; you\'re emailed only about cases filed from now on. Recommended.' })])]),
-        el('label', { class: 'choice' }, [modeFull, el('span', {}, ['Email me the existing cases too',
-          el('small', { text: 'The next morning\'s email lists every open case involving the new company. Can be long for big companies.' })])]),
-      ]),
-      el('div', { class: 'field' }, [
-        el('label', { class: 'choice' }, [paused, el('span', {}, ['Pause my daily email',
-          el('small', { text: 'Your list is kept; nothing is sent until you untick this.' })])]),
-      ]),
-      el('div', { class: 'actions' }, [save]),
+  function renderPaused() {
+    return el('div', { class: 'paused' }, [
+      el('span', { text: 'Your daily email is paused. Your list is kept.' }),
+      el('button', { class: 'secondary', type: 'button', 'data-busy': true, text: 'Resume email',
+        onclick: function () { saveSetting({ paused: false }, 'Email resumed. The next one arrives on the next weekday morning.'); } }),
     ]);
   }
 
   function renderList(s) {
     const used = s.companies.reduce(function (n, c) { return n + c.searches.length; }, 0);
-    const body = el('div', {});
+    const sec = el('section', { 'aria-labelledby': 'list-h' }, [
+      el('div', { class: 'section-head' }, [
+        el('h2', { id: 'list-h', text: 'Your watchlist' }),
+        el('span', { class: 'meter' + (used >= s.maxTerms - 5 ? ' near' : ''), text: used + ' of ' + s.maxTerms + ' search terms' }),
+      ]),
+    ]);
     if (!s.companies.length) {
-      body.appendChild(el('p', { class: 'empty', text: 'Nothing yet. Add your first company below.' }));
+      sec.appendChild(el('p', { class: 'empty', text: 'Your list is empty. Add the first company you want to follow.' }));
     }
     s.companies.forEach(function (c) {
-      const terms = c.searches.map(function (t) {
-        return el('div', { class: 'term' }, [
-          el('span', { class: 'badge ' + t.type, text: t.type }),
+      const items = c.searches.map(function (t) {
+        return el('li', {}, [
           el('span', { class: 'term-text', text: t.term }),
-          el('button', { class: 'remove-btn', title: 'Remove this search term', 'aria-label': 'Remove ' + t.term, 'data-busy': '1',
-            onclick: function () { call('removeTerm', [c.name, t.term, t.type], function (r) { render(r); notify('Removed "' + t.term + '".'); }); } }, ['×']),
+          el('span', { class: 'term-kind', text: KIND[t.type] || t.type }),
+          el('button', { class: 'quiet', type: 'button', 'data-busy': true, text: 'Remove', 'aria-label': 'Remove search term ' + t.term,
+            onclick: function () {
+              call('removeTerm', [c.name, t.term, t.type], function (r) {
+                render(r);
+                say(stop('Removed ' + t.term), { undo: function () {
+                  call('addCompany', [{ company: c.name, searches: [{ term: t.term, type: t.type }] }], function (r2) { render(r2); say(stop('Put back ' + t.term)); });
+                } });
+              });
+            } }),
         ]);
       });
-      body.appendChild(el('div', { class: 'company' }, [
+      sec.appendChild(el('div', { class: 'company' }, [
         el('div', { class: 'company-head' }, [
-          el('span', { class: 'company-name', text: c.name }),
-          el('button', { class: 'btn-link', 'data-busy': '1', text: 'Remove company',
+          el('h3', { class: 'company-name', text: c.name }),
+          el('button', { class: 'quiet', type: 'button', 'data-busy': true, text: 'Stop watching', 'aria-label': 'Stop watching ' + c.name,
             onclick: function () {
-              if (!confirm('Stop watching ' + c.name + '?')) return;
-              call('removeCompany', [c.name], function (r) { render(r); notify('Stopped watching ' + c.name + '.'); });
+              if (!confirm('Stop watching ' + c.name + ' and remove its ' + c.searches.length + ' search term' + (c.searches.length === 1 ? '' : 's') + '?')) return;
+              call('removeCompany', [c.name], function (r) { render(r); say(stop('Stopped watching ' + c.name)); });
             } }),
         ]),
-      ].concat(terms)));
+        el('ul', { class: 'terms' }, items),
+      ]));
     });
-    return el('div', { class: 'card' }, [
-      el('div', { class: 'section-heading' }, [
-        el('span', { text: 'Companies you\'re watching' }),
-        el('span', { class: 'count', text: used + ' of ' + s.maxTerms + ' search terms used' }),
-      ]),
-      body,
-    ]);
+    sec.appendChild(renderAdd(s, used));
+    return sec;
   }
 
-  function termRow(rows, initialTerm) {
-    let type = 'contains';
-    const input = el('input', { type: 'text', placeholder: 'e.g. Shopify', maxlength: '120' });
-    if (initialTerm) input.value = initialTerm;
-    const result = el('div', { class: 'test-result' });
-    const bContains = el('button', { type: 'button', class: 'on', text: 'Contains' });
-    const bExact = el('button', { type: 'button', text: 'Exact' });
-    function setType(t) { type = t; bContains.className = t === 'contains' ? 'on' : ''; bExact.className = t === 'exact' ? 'on' : ''; result.className = 'test-result'; }
-    bContains.addEventListener('click', function () { setType('contains'); });
-    bExact.addEventListener('click', function () { setType('exact'); });
+  function renderAdd(s, used) {
+    const form = el('form', { class: 'add-form', hidden: !addOpen, 'aria-labelledby': 'add-h' });
+    const opener = el('button', { class: 'secondary add-open', type: 'button', hidden: addOpen, text: 'Add a company',
+      onclick: function () { addOpen = true; form.hidden = false; opener.hidden = true; company.focus(); } });
 
-    const test = el('button', { type: 'button', class: 'btn test-btn', 'data-busy': '1', text: 'Test',
+    const company = el('input', { type: 'text', id: 'company', maxlength: '100', autocomplete: 'off' });
+    const rows = el('div', {});
+    let n = 0;
+    function addRow() { rows.appendChild(termRow(rows, ++n)); }
+    addRow();
+    company.addEventListener('blur', function () {
+      const first = rows.firstChild.input;
+      if (company.value.trim() && !first.value.trim()) first.value = company.value.trim();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = company.value.trim();
+      const searches = Array.prototype.map.call(rows.children, function (r) { return r.getValue(); }).filter(function (x) { return x.term; });
+      if (!name) { company.focus(); say('Give the company a name first.', { error: true }); return; }
+      if (!searches.length) { rows.firstChild.input.focus(); say('Add at least one name to search for.', { error: true }); return; }
+      call('addCompany', [{ company: name, searches: searches }], function (r) {
+        addOpen = false; render(r);
+        say(stop('Now watching ' + name) + ' It starts with the next morning’s email.');
+      });
+    });
+
+    form.append(
+      el('h3', { id: 'add-h', text: 'Add a company' }),
+      el('div', { class: 'field' }, [
+        el('label', { class: 'field-label', for: 'company', text: 'Company' }),
+        el('p', { class: 'hint', text: 'How it’s headed in your email.' }),
+        company,
+      ]),
+      el('fieldset', { class: 'field' }, [
+        el('legend', { class: 'field-label', text: 'Names to search for' }),
+        el('p', { class: 'hint', text: 'Companies are often sued under several legal names, such as Bell Canada, Bell Mobility Inc. and BCE Inc. Add each one, and use Test to see what it would catch.' }),
+        rows,
+        el('button', { class: 'link', type: 'button', text: 'Add another name', onclick: function () { addRow(); rows.lastChild.input.focus(); } }),
+      ]),
+      el('div', { class: 'form-actions' }, [
+        el('button', { class: 'primary', type: 'submit', 'data-busy': true, text: 'Add to watchlist' }),
+        state.companies.length ? el('button', { class: 'link', type: 'button', text: 'Cancel',
+          onclick: function () { addOpen = false; form.hidden = true; opener.hidden = false; } }) : null,
+      ]),
+    );
+    return el('div', {}, [opener, form]);
+  }
+
+  function termRow(rows, n) {
+    const id = 'term-' + n;
+    const input = el('input', { type: 'text', id: id, maxlength: '120', autocomplete: 'off', 'aria-label': 'Name to search for' });
+    const contains = el('input', { type: 'radio', name: 'kind-' + n, value: 'contains', checked: true });
+    const exact = el('input', { type: 'radio', name: 'kind-' + n, value: 'exact' });
+    const help = el('p', { class: 'kind-help' });
+    const catchBox = el('div', { class: 'catch', hidden: true, 'aria-live': 'polite' });
+    function kind() { return exact.checked ? 'exact' : 'contains'; }
+    function showHelp() {
+      help.textContent = kind() === 'exact'
+        ? 'Only a party with precisely this name, suffix included, like BELL MOBILITY INC. Best for big companies with common-word names.'
+        : 'Any party whose name includes this, so Telesat also catches TELESAT CANADA. Several words must appear together.';
+      catchBox.hidden = true;
+    }
+    contains.addEventListener('change', showHelp);
+    exact.addEventListener('change', showHelp);
+    showHelp();
+
+    const test = el('button', { class: 'secondary', type: 'button', 'data-busy': true, text: 'Test',
       onclick: function () {
         if (!input.value.trim()) { input.focus(); return; }
-        result.className = 'test-result show';
-        result.textContent = 'Checking the courts site…';
-        call('testTerm', [input.value, type], function (r) { showTest(result, r); });
+        catchBox.hidden = false; catchBox.textContent = '';
+        catchBox.appendChild(el('p', { class: 'catch-count', text: 'Checking the courts site…' }));
+        call('testTerm', [input.value, kind()], function (r) { showCatch(catchBox, r); },
+             function (msg) { catchBox.textContent = ''; catchBox.appendChild(el('p', { class: 'catch-count', text: msg })); });
       } });
+    const remove = el('button', { class: 'quiet', type: 'button', text: 'Remove', 'aria-label': 'Remove this name',
+      onclick: function () { if (rows.children.length > 1) row.remove(); else { input.value = ''; catchBox.hidden = true; } } });
     const row = el('div', { class: 'term-row' }, [
-      input,
-      el('div', { class: 'search-type' }, [bContains, bExact]),
-      test,
-      el('button', { type: 'button', class: 'remove-btn', title: 'Remove this row', text: '×',
-        onclick: function () { if (rows.children.length > 1) row.remove(); else input.value = ''; } }),
-      result,
+      el('div', { class: 'term-line' }, [input, test, n > 1 ? remove : null]),
+      el('div', { class: 'kind', role: 'radiogroup', 'aria-label': 'How to match' }, [
+        el('label', {}, [contains, 'Contains']),
+        el('label', {}, [exact, 'Exact name']),
+      ]),
+      help,
+      catchBox,
     ]);
-    row.getValue = function () { return { term: input.value.trim(), type: type }; };
+    row.getValue = function () { return { term: input.value.trim(), type: kind() }; };
     row.input = input;
     return row;
   }
 
-  function showTest(box, r) {
+  function showCatch(box, r) {
     box.textContent = '';
-    if (!r.ok) { box.appendChild(el('div', { text: r.message })); return; }
-    const n = r.count === 1 ? '1 matching party record' : (r.atLeast ? 'At least ' : '') + r.count + ' matching party records';
-    box.appendChild(el('div', { text: n + ' in open Toronto cases right now.' }));
-    if (r.sample.length) {
-      box.appendChild(el('div', { text: 'Examples:' }));
-      box.appendChild(el('ul', {}, r.sample.map(function (s) { return el('li', { text: s }); })));
-    }
-    if (r.warning) box.appendChild(el('div', { class: 'warn', text: r.warning }));
+    if (!r.ok) { box.appendChild(el('p', { class: 'catch-count', text: r.message })); return; }
+    const count = r.count === 0 ? 'No party in an open Toronto case matches this right now.'
+      : (r.atLeast ? 'At least ' : '') + r.count + (r.count === 1 ? ' party record matches' : ' party records match') + ' in open Toronto cases, including:';
+    box.appendChild(el('p', { class: 'catch-count', text: count }));
+    if (r.sample.length) box.appendChild(el('ol', {}, r.sample.map(function (name) { return el('li', { text: name }); })));
+    if (r.warning) box.appendChild(el('p', { class: 'warn', text: r.warning }));
   }
 
-  function renderAdd(s) {
-    const company = el('input', { type: 'text', id: 'company', placeholder: 'e.g. Shopify', maxlength: '100' });
-    const rows = el('div', {});
-    const first = termRow(rows);
-    rows.appendChild(first);
-    company.addEventListener('blur', function () {
-      if (company.value.trim() && !first.input.value.trim()) first.input.value = company.value.trim();
+  function renderSettings(s) {
+    const savedName = el('span', { class: 'saved', text: 'Saved' });
+    const savedMode = el('span', { class: 'saved', text: 'Saved' });
+    const name = el('input', { type: 'text', id: 'name', value: s.name, maxlength: '100', autocomplete: 'name' });
+    name.addEventListener('change', function () {
+      if (name.value.trim() && name.value.trim() !== state.name) saveSetting({ name: name.value.trim() }, null, savedName);
+    });
+    function radio(value, title, detail) {
+      const r = el('input', { type: 'radio', name: 'mode', value: value, checked: s.mode === value });
+      r.addEventListener('change', function () { saveSetting({ mode: value }, null, savedMode); });
+      return el('label', { class: 'choice' }, [r, el('span', {}, [title, el('small', { text: detail })])]);
+    }
+    const pause = el('input', { type: 'checkbox', checked: s.paused });
+    pause.addEventListener('change', function () {
+      saveSetting({ paused: pause.checked }, pause.checked ? 'Email paused. Your list is kept.' : 'Email resumed.');
     });
 
-    const add = el('button', { class: 'btn btn-primary', 'data-busy': '1', text: 'Add to my watchlist',
-      onclick: function () {
-        const searches = Array.prototype.map.call(rows.children, function (r) { return r.getValue(); })
-          .filter(function (x) { return x.term; });
-        call('addCompany', [{ company: company.value, searches: searches }], function (r) {
-          render(r); notify('Now watching ' + company.value.trim() + '. It takes effect on the next morning\'s run.');
-        });
-      } });
+    return el('section', { 'aria-labelledby': 'email-h' }, [
+      el('div', { class: 'section-head' }, [el('h2', { id: 'email-h', text: 'Your email' })]),
+      el('p', { class: 'hint', text: 'Changes here save as you make them.' }),
+      el('div', { class: 'setting' }, [
+        el('label', { class: 'field-label', for: 'name' }, ['Name in the greeting', savedName]),
+        name,
+      ]),
+      el('fieldset', { class: 'setting' }, [
+        el('legend', { class: 'field-label' }, ['When you add a company', savedMode]),
+        radio('baseline', 'Start quietly', 'Cases already open are counted but not listed. You hear about cases filed from then on.'),
+        radio('full', 'List its open cases too', 'The next email lists every open case naming it. Can be long for big companies.'),
+      ]),
+      el('div', { class: 'setting' }, [
+        el('label', { class: 'choice' }, [pause, el('span', {}, ['Pause my email', el('small', { text: 'Nothing is sent until you turn it back on. Your list is kept.' })])]),
+      ]),
+    ]);
+  }
 
-    return el('div', { class: 'card' }, [
-      el('div', { class: 'section-heading' }, [el('span', { text: 'Add a company or institution' })]),
-      el('div', { class: 'field' }, [
-        el('label', { class: 'field-label', for: 'company', text: 'Name (for your email)' }), company,
+  function saveSetting(change, message, savedEl) {
+    const next = {
+      name: change.name !== undefined ? change.name : state.name,
+      paused: change.paused !== undefined ? change.paused : state.paused,
+      mode: change.mode !== undefined ? change.mode : state.mode,
+    };
+    call('saveSettings', [next], function (r) {
+      render(r);
+      if (message) say(message);
+      if (savedEl) {
+        // render() rebuilt the section, so flash the matching indicator in the new DOM.
+        const which = change.name !== undefined ? 'label[for="name"] .saved' : 'fieldset.setting .saved';
+        const fresh = document.querySelector(which);
+        if (fresh) { fresh.classList.add('show'); setTimeout(function () { fresh.classList.remove('show'); }, 2000); }
+      }
+    }, function (msg) { render(state); say(msg, { error: true }); });
+  }
+
+  function renderAbout() {
+    function item(q, paras) {
+      return el('details', {}, [el('summary', { text: q })].concat(paras.map(function (p) { return el('p', { text: p }); })));
+    }
+    return el('section', { 'aria-label': 'About the monitor' }, [
+      item('What it covers', [
+        'Civil cases in Toronto: Superior Court civil and Small Claims. Ontario has put Toronto’s court records online first; other courthouses aren’t covered yet.',
+        'You hear about new cases only, not new documents in a case you already know about. The documents themselves, such as statements of claim, aren’t online: request them from the courthouse or the clerk by phone or email.',
       ]),
-      el('label', { class: 'field-label', text: 'Search terms' }),
-      el('p', { class: 'hint', text: 'Companies often appear in court under several legal names (Bell Canada, Bell Mobility Inc., BCE Inc.). Add each one you want caught. Use Test to see what a term matches before adding it.' }),
-      rows,
-      el('div', { class: 'actions' }, [
-        el('button', { type: 'button', class: 'btn', text: '+ Another name for this company',
-          onclick: function () { rows.appendChild(termRow(rows)); } }),
+      item('Contains or exact name?', [
+        'Contains finds any party whose name includes your term. It suits distinctive names like Telesat or Shopify.',
+        'Exact name matches only a party with precisely that name, including suffixes like INC. or LIMITED. Use it for big companies whose names are common words. A Contains search on those makes the courts site return so many records that it hits its cap and misses some. Test warns you when that happens.',
       ]),
-      el('div', { class: 'type-legend' }, [
-        el('strong', { text: 'Contains' }), ' — finds any party whose name includes your term. Good for distinctive names like ', el('em', { text: 'Telesat' }), ' or ', el('em', { text: 'Shopify' }), '. Multi-word terms must appear as a whole phrase.',
-        el('br'),
-        el('strong', { text: 'Exact' }), ' — matches only a party with precisely that name, including suffixes like "INC." or "LIMITED". Use it for big companies whose names are built from common words (', el('em', { text: 'BELL MOBILITY INC.' }), ', for instance). A Contains search on common words makes the courts site return so many records that it hits its cap and misses some. Test will warn you when that happens.',
-      ]),
-      el('div', { class: 'actions' }, [add]),
+      item('Questions or problems', ['Ask David Reevely.']),
     ]);
   }
 
