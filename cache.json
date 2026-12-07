@@ -1924,6 +1924,7 @@
     "ac6fc3de-f867-441f-9369-6a495044a99c",
     "ad229108-4d91-43a7-9ab7-5ccea9decdf8",
     "ad6057cc-d9ed-4541-b6bc-27135e902e15",
+    "adeba31d-dd99-437f-9af0-34daadb667fa",
     "afcce824-dffc-46e0-a522-cffead7a0fa7",
     "b0eddf7a-94ee-4a4d-8bbe-148390e83141",
     "b1e1ea84-55a1-46a4-b1ca-561e13346126",
@@ -2311,8 +2312,10 @@
   "davidreevelycompanies:company:Aspartes": [],
   "davidreevelycompanies:company:CloudMD": [
     "410b0c91-ecbb-4371-8397-acab32d9c723",
+    "71fb9c69-9733-460d-a8fd-4749e7406a4f",
     "b069928d-9ea0-4af1-a726-ae2e5204dce5",
-    "d21127bf-1fa8-412b-837d-ea79044af5c7"
+    "d21127bf-1fa8-412b-837d-ea79044af5c7",
+    "e6ada845-fde8-43e7-9064-27a158d5c343"
   ],
   "davidreevelycompanies:company:Shoppers Drug Mart": [
     "001a4b55-94f9-4f0e-b3d5-986fe5c77af3",
@@ -2366,6 +2369,7 @@
     "6fac6f00-7540-4e6c-bd6e-0c52c234711a",
     "7010cc10-3066-4b22-9b30-67e7f82c7ac6",
     "724117a0-318c-4a0c-b5f1-3a5b58a06b18",
+    "730b96f3-3280-4c9c-806f-885630ca8c77",
     "73e01711-ce71-49da-a56c-4e1056918e3b",
     "743ff6d4-6aa3-47f6-81fb-6bbee5fe2bee",
     "76b03cd8-f2c2-412a-8185-5f9668be8fe2",
@@ -2382,6 +2386,7 @@
     "906f4bda-952e-4fca-b407-9a61391e2810",
     "9418dc06-20f5-4a95-adea-062b4f92ec56",
     "95e187b6-31fc-447a-abce-f3380ee3afd9",
+    "97bf62d5-34a0-4747-a133-801ed6ef31b1",
     "997c9c5b-1cc8-48f1-b9a7-ece32d423ba7",
     "9a102b2e-f4d0-4ce4-841e-49b478dc1213",
     "9b5d86cf-6bd4-4f74-8cfb-38783edcade0",
@@ -2608,7 +2613,8 @@
     "exact|WELL HEALTH TECHNOLOGIES CORP"
   ],
   "davidreevelycompanies:terms:CloudMD": [
-    "contains|CLOUDMD"
+    "contains|CLOUDMD",
+    "contains|KII HEALTH"
   ],
   "davidreevelycompanies:terms:Maple (telemedicine)": [
     "exact|MAPLE CORPORATION"
@@ -2839,5 +2845,35 @@
   "davidreevelycompanies:company:Arcanus Aerial Systems": [],
   "davidreevelycompanies:terms:Arcanus Aerial Systems": [
     "contains|ARCANUS"
+  ],
+  "davidreevelycompanies:company:Biossil": [],
+  "davidreevelycompanies:terms:Biossil": [
+    "contains|BIOSSIL"
+  ],
+  "davidreevelycompanies:company:Marconi": [],
+  "davidreevelycompanies:terms:Marconi": [
+    "contains|MARCONI TECHNOLOGIES"
+  ],
+  "davidreevelycompanies:company:1Password": [
+    "8de89aa5-7fb4-4d96-bb72-50b35c546d8a"
+  ],
+  "davidreevelycompanies:terms:1Password": [
+    "contains|1PASSWORD",
+    "contains|AGILEBITS"
+  ],
+  "davidreevelycompanies:company:PointClickCare": [
+    "3a6bc71a-c562-404e-bb0d-5b6c19f3c6d3",
+    "827bd087-df05-41bb-a549-07369928dd61"
+  ],
+  "davidreevelycompanies:terms:PointClickCare": [
+    "contains|POINTCLICKCARE"
+  ],
+  "davidreevelycompanies:company:ApplyBoard": [],
+  "davidreevelycompanies:terms:ApplyBoard": [
+    "contains|APPLYBOARD"
+  ],
+  "davidreevelycompanies:company:Trulioo": [],
+  "davidreevelycompanies:terms:Trulioo": [
+    "contains|TRULIOO"
   ]
 }
