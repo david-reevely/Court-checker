@@ -1,13 +1,12 @@
 name: Ontario Courts Monitor
 
 on:
-  schedule:
-    # GitHub's shared scheduler often delays free-tier jobs by several hours,
-    # so exact timing isn't possible. We fire early (09:00 UTC = 5 AM EDT /
-    # 4 AM EST) so that even with a typical multi-hour delay the digest still
-    # lands in the morning, Eastern time. Single cron = no duplicate runs.
-    - cron: "0 9 * * 1-5"
-  workflow_dispatch:  # allows manual runs from the Actions tab
+  # The daily run moved to David's Raspberry Pi on Dec. 7, 2026 (run_on_pi.sh,
+  # weekdays 6:30 a.m. Toronto time), because GitHub's scheduler delayed runs
+  # by hours and sometimes dropped them. This workflow is now a manual backup
+  # for when the Pi is down: Actions tab -> Run workflow. Don't run it while
+  # the Pi's job is running, or the two will race to push cache.json.
+  workflow_dispatch:
 
 jobs:
   monitor:

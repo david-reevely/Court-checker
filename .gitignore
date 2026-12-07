@@ -1,1 +1,5 @@
 __pycache__/
+# Pi-only files: secrets, virtualenv, run log
+env.sh
+venv/
+cron.log

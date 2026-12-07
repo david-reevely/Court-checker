@@ -140,15 +140,30 @@ treated as new. Subsequent runs report only cases seen for the first time.
 
 ---
 
-## GitHub Actions (automated daily runs)
+## Daily runs (Raspberry Pi)
 
-1. Add a repository secret named `SMTP_PASS` (Settings -> Secrets -> Actions)
-2. The workflow in `.github/workflows/monitor.yml` runs once each weekday
-   morning (09:00 UTC; GitHub's scheduler usually delays it a little, landing
-   it in the early-morning Eastern window)
-3. You can also trigger it manually from the Actions tab
-4. After each run the workflow commits the updated `cache.json` back to the
-   repo
+Since Dec. 7, 2026 the monitor runs on David's Raspberry Pi, from
+`~/PythonScripts/court-checker`, at 6:30 a.m. Toronto time on weekdays:
+
+```
+30 6 * * 1-5 cd /home/davidreevely/PythonScripts/court-checker && . ./env.sh && /home/davidreevely/PythonScripts/cron-health/cronwrap.sh courts-monitor ./run_on_pi.sh >> cron.log 2>&1
+```
+
+- `run_on_pi.sh` pulls the latest code and `cache.json`, runs the monitor,
+  then commits `cache.json` and pushes it back here.
+- `env.sh` (chmod 600, never committed) exports `GMAIL_APP_PASSWORD`,
+  `COURTS_EXPORT_URL` and `COURTS_EXPORT_TOKEN`.
+- `cronwrap.sh` and cron-health's daily check email David if the run is
+  missed, crashes, or logs a warning (export unreadable, a digest not sent,
+  search errors, the cache not pushed).
+
+## GitHub Actions (manual backup)
+
+The workflow in `.github/workflows/monitor.yml` no longer runs on a schedule.
+If the Pi is down, start it from the Actions tab (Run workflow). It uses the
+repository secrets `SMTP_PASS`, `COURTS_EXPORT_URL` and `COURTS_EXPORT_TOKEN`
+and commits `cache.json` back to the repo. Don't run it while the Pi's job is
+running.
 
 ---
 
