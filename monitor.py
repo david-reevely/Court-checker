@@ -31,6 +31,9 @@ CONFIG_FILE = SCRIPT_DIR / "config.toml"
 API_BASE = "https://api1.courts.ontario.ca"
 PORTAL_BASE = "https://courts.ontario.ca/portal"
 
+# Where reporters ask for copies of court documents (shown in new-case emails).
+RECORDS_EMAIL = "CSD.SCJRecords@ontario.ca"
+
 SEARCH_TYPES = {
     "contains": "300054",
     "exact":    "300012",
@@ -536,6 +539,25 @@ def build_email_body(findings, errors, run_time, reporter_name, notes=None, edit
                   <div style='margin-top:6px'><a href='{esc(url)}'>{esc(url)}</a></div>
                 </div>
                 """)
+
+        # How to get the documents, in every email that lists a new case.
+        lines_plain += [
+            "Click through to see the index of the case file. The interesting "
+            "documents for a newly filed case are usually the Statement of Claim "
+            "and, if there is one, the Statement of Defence.",
+            "",
+            f"To request a copy of any documents, or the whole file, email "
+            f"{RECORDS_EMAIL} with the case number. They are usually very responsive.",
+            "",
+        ]
+        html_parts.append(
+            "<p>Click through to see the index of the case file. The interesting "
+            "documents for a newly filed case are usually the Statement of Claim "
+            "and, if there is one, the Statement of Defence.</p>"
+            f"<p>To request a copy of any documents, or the whole file, email "
+            f"<a href='mailto:{RECORDS_EMAIL}'>{RECORDS_EMAIL}</a> with the case "
+            f"number. They are usually very responsive.</p>"
+        )
     elif not errors:
         lines_plain.append("No new cases found for any of your tracked companies.")
         html_parts.append("<p>No new cases found for any of your tracked companies.</p>")

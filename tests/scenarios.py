@@ -1,4 +1,4 @@
-"""Main scenario suite (22 checks). Usage, from the repo folder: python3 tests/scenarios.py"""
+"""Main scenario suite (24 checks). Usage, from the repo folder: python3 tests/scenarios.py"""
 import json, os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'harness.py')).read())
 
@@ -63,6 +63,11 @@ check('shopsg-' not in plain and 'New search terms for <b>Shopify</b>: 2 open ca
       'Jane: new term backlog (2 cases only under it) baselined, not reported; shop-both already known')
 check(out['pat.p@thelogic.co'][0] == '[Courts] 1 new case(s)', 'Pat: only the new filing')
 check(out['claire.brownell@thelogic.co'][0] == '[Courts] Nothing new', 'Claire: still quiet')
+_, jplain, jhtml = out['jane.jones@thelogic.co']
+check('Statement of Claim' in jplain and 'CSD.SCJRecords@ontario.ca with the case number' in jplain
+      and "<a href='mailto:CSD.SCJRecords@ontario.ca'>CSD.SCJRecords@ontario.ca</a>" in jhtml,
+      'new-case email explains how to get documents, with a mailto link')
+check('CSD.SCJRecords' not in out['claire.brownell@thelogic.co'][1], 'nothing-new email has no documents note')
 
 # 4. Third day: a case that matches both an old and a new term at once is a genuine filing.
 add_case('shop-new2', 'SHOPIFY INC.', 'SHOPIFY COMMERCE SINGAPORE PTE. LTD.')
