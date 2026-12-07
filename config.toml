@@ -25,7 +25,7 @@ court_id = "68f021c4-6a44-4735-9a76-5360b2e8af13"
 #
 # The watchlist page's address, shown as a "change what you're watching" link
 # at the bottom of self-serve reporters' emails. Paste the page's /exec URL.
-page_url = ""
+page_url = "https://script.google.com/a/macros/thelogic.co/s/AKfycby9BtXOJhDEGMKhQFqjRDL3RcbiePv-UQ8AXykfzTPxFPHkF3rfZ1-3yGT1c1tJS-U/exec"
 # Who is told if the watchlists can't be fetched on a given morning.
 admin_email = "david.reevely@thelogic.co"
 
