@@ -579,9 +579,10 @@ def build_email_body(findings, errors, run_time, reporter_name, notes=None, edit
         html_parts.append("</ul>")
 
     if edit_url:
-        lines_plain += ["", f"Change what you're watching: {edit_url}"]
-        html_parts.append(f"<p style='color:#888; font-size:0.9em; margin-top:24px'>"
-                          f"<a href='{esc(edit_url)}'>Change what you're watching</a></p>")
+        lines_plain += ["", f"Modify your watchlist or pause your daily emails here: {edit_url}"]
+        html_parts.append(f"<p style='color:#888; font-size:0.85em; margin-top:24px'><em>"
+                          f"Modify your watchlist or pause your daily emails "
+                          f"<a href='{esc(edit_url)}'>here</a>.</em></p>")
 
     return subject_suffix, "\n".join(lines_plain) + "\n", "\n".join(html_parts)
 

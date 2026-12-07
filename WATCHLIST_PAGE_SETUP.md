@@ -120,8 +120,9 @@ GitHub secret with the new token it logs.
    `.github/workflows/monitor.yml` and the `apps-script/` folder. The workflow
    change adds two `env` lines that pass the secrets to the monitor.
 3. In `config.toml`, set `page_url` under `[watchlist_sheet]` to the watchlist
-   page URL from Part A, step 10. It becomes the "Change what you're watching"
-   link at the bottom of reporters' emails.
+   page URL from Part A, step 10. It becomes the link in the "Modify your
+   watchlist or pause your daily emails here" line at the bottom of
+   reporters' emails.
 4. Go to **Actions → Ontario Courts Monitor → Run workflow**. When it finishes,
    open the **Run monitor** step's log. You should see:
    - `clairebrownellcompanies.toml: superseded by claire.brownell@thelogic.co's watchlist page entry`

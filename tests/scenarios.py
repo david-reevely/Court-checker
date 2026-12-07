@@ -41,9 +41,9 @@ check(sum(1 for t in SENT if t[0] == 'claire.brownell@thelogic.co') == 1, 'Clair
 check(out['claire.brownell@thelogic.co'][0] == '[Courts] Nothing new', 'Claire: migrated cache, nothing re-reported')
 import tomllib
 page_url = tomllib.load(open(os.path.join(WORK, 'config.toml'), 'rb'))['watchlist_sheet']['page_url']
-check(bool(page_url) and f"Change what you're watching: {page_url}" in out['jane.jones@thelogic.co'][1],
+check(bool(page_url) and f"Modify your watchlist or pause your daily emails here: {page_url}" in out['jane.jones@thelogic.co'][1],
       'page users get the edit link (page_url is set)')
-check("Change what you're watching" not in out['david.reevely@thelogic.co'][1], 'file reporters get no edit link')
+check("Modify your watchlist" not in out['david.reevely@thelogic.co'][1], 'file reporters get no edit link')
 s, plain, html = out['jane.jones@thelogic.co']
 check(s == '[Courts] Watchlist updated', 'Jane (baseline): no flood, subject "Watchlist updated"')
 check('4 open cases already on file' in plain, 'Jane: note counts 4 existing cases')
