@@ -107,7 +107,12 @@ def search_parties(search_term, search_type_code, court_id):
     """
     results = []
     page = 0
-    page_size = 25
+    # The API's ordering isn't stable between page requests: at 25 per page it
+    # repeats some rows and skips others (two Pfizer runs a minute apart found
+    # 132 and 140 of 163 cases, and an Air Canada case went unreported for two
+    # weeks). One 500-row page returns the full set. 500 is the largest size
+    # that works; 1,000 and up get HTTP 500. Checked Dec. 6, 2026.
+    page_size = 500
 
     while True:
         params = {

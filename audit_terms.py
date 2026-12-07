@@ -58,7 +58,8 @@ API_HEADERS = {
 }
 
 
-def fetch_page(term, type_code, court_id, page=0, size=25):
+# 500 per page, as in monitor.py: small pages repeat and skip rows (see there).
+def fetch_page(term, type_code, court_id, page=0, size=500):
     params = {
         "partyHeader.partyActorInstance.displayName": term,
         "partyHeader.partyActorInstance.displayNameSearchType": type_code,
@@ -112,7 +113,7 @@ def count_matches(term, stype, court_id):
         if page + 1 >= page_info.get("totalPages", 1):
             break
         page += 1
-        if page > 400:  # safety stop (10,000 / 25)
+        if page > 20:  # safety stop (10,000 / 500)
             break
     return total, filtered, names[:5]
 
@@ -140,7 +141,7 @@ def suggest_for_dead_exact(term, court_id):
         if page + 1 >= page_info.get("totalPages", 1):
             break
         page += 1
-        if page > 400:
+        if page > 20:
             break
     return names[:10]
 
