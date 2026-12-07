@@ -110,7 +110,26 @@ export SMTP_PASS="your-gmail-app-password"
 
 To create one: Google Account -> Security -> 2-Step Verification -> App passwords.
 
-### 3. Test locally
+### 3. Run the tests
+
+`tests/` holds a mocked end-to-end harness. It fakes the courts API, the
+beat-companies fetch, the watchlist export and email, and works on a
+throwaway copy of the repo, so it touches no network and no real cache. Run
+both after any change to `monitor.py`:
+
+```bash
+python3 tests/scenarios.py
+```
+
+```bash
+python3 tests/regression_empty_page_entry.py
+```
+
+Each ends with `FAILURES: none` when everything passes.
+
+### 4. Run locally
+
+Running the monitor for real sends real emails and updates `cache.json`.
 
 ```bash
 python monitor.py
@@ -135,7 +154,9 @@ treated as new. Subsequent runs report only cases seen for the first time.
 
 ## How it works
 
-- Queries `api1.courts.ontario.ca` for each search term, paginating results
+- Queries `api1.courts.ontario.ca` for each search term, 500 results per page
+  (smaller pages make the API repeat some rows and skip others; 1,000 and up
+  return an error)
 - Filters for Civil and Small Claims Court (Toronto), active cases only
 - For multi-word `contains` terms, post-filters so the full phrase must appear
 - Tracks every case UUID ever reported per reporter+company in `cache.json`

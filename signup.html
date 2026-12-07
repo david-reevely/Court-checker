@@ -3,213 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ontario Courts Monitor — Sign Up</title>
+<title>Ontario Courts Monitor</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; color: #1a1a1a; background: #f5f5f3; padding: 2rem 1rem; }
   .container { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 22px; font-weight: 500; margin-bottom: 0.25rem; }
-  .subtitle { color: #666; font-size: 15px; margin-bottom: 2rem; }
-  .card { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
-  label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
-  input[type="text"], input[type="email"] { width: 100%; border: 0.5px solid #ccc; border-radius: 8px; padding: 8px 12px; font-size: 15px; font-family: inherit; outline: none; transition: border-color 0.15s; }
-  input[type="text"]:focus, input[type="email"]:focus { border-color: #555; }
-  .field { margin-bottom: 1.25rem; }
-  .field:last-child { margin-bottom: 0; }
-  .hint { font-size: 13px; color: #888; margin-top: 4px; }
-  .company-list { display: flex; flex-direction: column; gap: 10px; }
-  .company-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
-  .company-row input { margin: 0; }
-  .search-type { display: flex; gap: 0; border: 0.5px solid #ccc; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
-  .search-type label { margin: 0; font-size: 13px; font-weight: 400; }
-  .search-type input[type="radio"] { display: none; }
-  .search-type .option { padding: 7px 12px; cursor: pointer; color: #555; background: #fff; border: none; white-space: nowrap; font-size: 13px; transition: background 0.1s, color 0.1s; }
-  .search-type input[type="radio"]:checked + .option { background: #1a1a1a; color: #fff; }
-  .remove-btn { background: none; border: none; color: #aaa; cursor: pointer; font-size: 18px; line-height: 1; padding: 4px 6px; border-radius: 6px; flex-shrink: 0; }
-  .remove-btn:hover { color: #c00; background: #fef0f0; }
-  .add-btn { background: none; border: 0.5px solid #ccc; border-radius: 8px; padding: 7px 14px; font-size: 14px; cursor: pointer; color: #444; font-family: inherit; margin-top: 4px; }
-  .add-btn:hover { background: #f5f5f3; }
-  .section-heading { font-size: 13px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
-  .column-labels { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 4px; }
-  .column-labels span { font-size: 12px; color: #999; }
-  .column-labels span:last-child { width: 156px; text-align: center; }
-  .submit-btn { width: 100%; padding: 11px; background: #1a1a1a; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-family: inherit; cursor: pointer; margin-top: 0.5rem; }
-  .submit-btn:hover { background: #333; }
-  .output-section { display: none; }
-  .output-section.visible { display: block; }
-  .toml-box { background: #f5f5f3; border: 0.5px solid #ddd; border-radius: 8px; padding: 1rem; font-family: "SF Mono", "Fira Code", monospace; font-size: 13px; white-space: pre-wrap; overflow-x: auto; color: #1a1a1a; margin-bottom: 1rem; }
-  .copy-btn { background: none; border: 0.5px solid #ccc; border-radius: 8px; padding: 7px 14px; font-size: 14px; cursor: pointer; color: #444; font-family: inherit; }
-  .copy-btn:hover { background: #f0f0ee; }
-  .email-btn { display: inline-block; background: #1a1a1a; color: #fff; text-decoration: none; border-radius: 8px; padding: 9px 18px; font-size: 14px; margin-left: 8px; }
-  .email-btn:hover { background: #333; }
-  .success-msg { font-size: 13px; color: #2a7a2a; margin-left: 10px; display: none; }
-  .type-legend { font-size: 13px; color: #777; background: #f9f9f7; border-radius: 8px; padding: 0.75rem 1rem; margin-top: 1rem; }
-  .type-legend strong { color: #444; }
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 1rem; }
+  p { color: #444; font-size: 15px; margin-bottom: 1rem; }
+  .card { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+  .card p:last-child { margin-bottom: 0; }
+  .button { display: inline-block; background: #1a1a1a; color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 20px; font-size: 15px; margin-bottom: 1rem; }
+  .button:hover { background: #333; }
+  .hint { font-size: 13px; color: #888; }
 </style>
 </head>
 <body>
 <div class="container">
   <h1>Ontario Courts Monitor</h1>
-  <p class="subtitle">This tool runs a daily search of new civil court case filings in Toronto. The Ontario government is making its court records more available online; it has started with Toronto cases, which covers a lot of useful ground. The tool searches only civil filings in Toronto, and only reports on NEW CASES, not new filings in existing cases. Particular filings, such as statements of claim, are not available online (though the website has features that make it look as though they eventually might be). You'll have to request them by either going to the courthouse or by phoning or emailing the clerk.</p>
-  <p class="subtitle">This thing is pretty ugly on the back end. Filling out this form generates a configuration file to send to David, which goes into the tool's maw for use the next time it runs. The first time, you'll likely get a large email showing all the open cases that match your search terms. Future runs will send you only newly filed ones. An elegant and easy way to edit the list will come in the future.</p>
-  <p class="subtitle">Enter your details and the companies you want to track.</p>
+  <p>The monitor checks new civil court filings in Toronto (Superior Court civil and Small Claims) every weekday morning and emails you when a new case names a company you follow. It reports new cases only, not new filings in existing cases. The filings themselves, such as statements of claim, aren't online: you have to request them from the courthouse or the clerk.</p>
 
   <div class="card">
-    <div class="section-heading">Your details</div>
-    <div class="field">
-      <label for="reporter-name">Your name</label>
-      <input type="text" id="reporter-name" placeholder="e.g. Jane Jones">
-    </div>
-    <div class="field">
-      <label for="reporter-email">Your email address</label>
-      <input type="email" id="reporter-email" placeholder="e.g. jane.jones@thelogic.co">
-      <p class="hint">Daily digests will be sent here.</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="section-heading">Companies to monitor</div>
-    <div class="column-labels">
-      <span>Company or institution name</span>
-      <span>Search type</span>
-    </div>
-    <div class="company-list" id="company-list"></div>
-    <button class="add-btn" onclick="addRow()">+ Add another</button>
-
-    <div class="type-legend">
-      <strong>Contains</strong> — finds any party whose name includes your term. Good for distinctive names like <em>Telesat</em> or <em>Shopify</em>.<br>
-      <strong>Exact</strong> — matches only the precise name you enter. Use this for common words like <em>Bell Canada</em> (otherwise you'd get every case mentioning "Bell" or "Canada").
-    </div>
-  </div>
-
-  <button class="submit-btn" onclick="generate()">Generate configuration</button>
-
-  <div class="output-section" id="output-section" style="margin-top: 1.5rem;">
-    <div class="card">
-      <div class="section-heading">Your configuration</div>
-      <div class="toml-box" id="toml-output"></div>
-      <div style="margin-bottom: 1rem;">
-        <p style="font-size: 14px; font-weight: 500; margin-bottom: 8px;">Preferred: download the file and attach it to an email to David</p>
-        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <a id="download-link" class="submit-btn" href="#" download style="display:inline-block; width:auto; text-decoration:none; text-align:center;">&#8615; Download .toml file</a>
-          <a id="email-attach-link" class="email-btn" href="#">Open email to David</a>
-        </div>
-        <p class="hint" style="margin-top: 6px;">Download the file first, then attach it to the email that opens.</p>
-      </div>
-      <div style="border-top: 0.5px solid #eee; padding-top: 1rem;">
-        <p style="font-size: 14px; font-weight: 500; margin-bottom: 8px; color: #888;">Alternative: copy the text and paste it into an email</p>
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <button class="copy-btn" onclick="copyToml()">Copy text</button>
-          <a id="email-body-link" href="#" style="font-size: 13px; color: #888;">Email with text in body</a>
-          <span class="success-msg" id="copy-msg">Copied!</span>
-        </div>
-      </div>
-      <p class="hint" style="margin-top: 1rem;">David will add this to the monitor and let you know when your daily digest is active.</p>
-    </div>
+    <p><strong>Sign-up has moved.</strong> You no longer need to fill in a form and email David. Add and change your own companies on the watchlist page.</p>
+    <a class="button" href="https://script.google.com/a/macros/thelogic.co/s/AKfycby9BtXOJhDEGMKhQFqjRDL3RcbiePv-UQ8AXykfzTPxFPHkF3rfZ1-3yGT1c1tJS-U/exec">Open the watchlist page</a>
+    <p class="hint">Sign in with your thelogic.co Google account. You can test each search term before saving it, choose whether a new company starts quietly or with a list of its open cases, and pause your email at any time. Your first digest arrives the next weekday morning.</p>
   </div>
 </div>
-
-<script>
-  const DAVID_EMAIL = "dreevely@thelogic.co";
-
-  function addRow(name, type) {
-    const list = document.getElementById("company-list");
-    const row = document.createElement("div");
-    row.className = "company-row";
-    const id = "r" + Date.now() + Math.random().toString(36).slice(2);
-    const containsChecked = (!type || type === "contains") ? "checked" : "";
-    const exactChecked = (type === "exact") ? "checked" : "";
-    row.innerHTML = `
-      <input type="text" placeholder="e.g. Shopify" value="${name || ""}">
-      <div style="display:flex; align-items:center; gap:6px;">
-        <div class="search-type">
-          <input type="radio" name="${id}" id="${id}c" value="contains" ${containsChecked}>
-          <label for="${id}c" class="option">Contains</label>
-          <input type="radio" name="${id}" id="${id}e" value="exact" ${exactChecked}>
-          <label for="${id}e" class="option">Exact</label>
-        </div>
-        <button class="remove-btn" onclick="this.closest('.company-row').remove()" title="Remove">×</button>
-      </div>
-    `;
-    list.appendChild(row);
-  }
-
-  function slugify(name) {
-    return name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 30);
-  }
-
-  function generate() {
-    const name = document.getElementById("reporter-name").value.trim();
-    const email = document.getElementById("reporter-email").value.trim();
-
-    if (!name) { alert("Please enter your name."); return; }
-    if (!email || !email.includes("@")) { alert("Please enter a valid email address."); return; }
-
-    const rows = document.querySelectorAll(".company-row");
-    const companies = [];
-    rows.forEach(row => {
-      const term = row.querySelector("input[type='text']").value.trim();
-      const type = row.querySelector("input[type='radio']:checked")?.value || "contains";
-      if (term) companies.push({ term, type });
-    });
-
-    if (companies.length === 0) { alert("Please add at least one company."); return; }
-
-    let toml = `# Ontario Courts Monitor — company watchlist\n`;
-    toml += `# Reporter: ${name}\n`;
-    toml += `# Generated: ${new Date().toISOString().slice(0, 10)}\n\n`;
-    toml += `[reporter]\n`;
-    toml += `name = "${name}"\n`;
-    toml += `email = "${email}"\n\n`;
-
-    companies.forEach(c => {
-      toml += `[[companies]]\n`;
-      toml += `name = "${c.term}"\n`;
-      toml += `searches = [\n`;
-      toml += `  { term = "${c.term}", type = "${c.type}" },\n`;
-      toml += `]\n\n`;
-    });
-
-    const trimmed = toml.trim();
-    document.getElementById("toml-output").textContent = trimmed;
-
-    const slug = slugify(name);
-    const filename = `${slug}companies.toml`;
-
-    // Download link
-    const blob = new Blob([trimmed], { type: "text/plain" });
-    const blobUrl = URL.createObjectURL(blob);
-    const dl = document.getElementById("download-link");
-    dl.href = blobUrl;
-    dl.download = filename;
-
-    // Email for attaching the downloaded file (minimal body)
-    const subjectAttach = encodeURIComponent(`Courts monitor signup: ${name}`);
-    const bodyAttach = encodeURIComponent(`Hi David,\n\nPlease add me to the Ontario Courts Monitor. I've attached my configuration file (${filename}).\n\nThanks,\n${name}`);
-    document.getElementById("email-attach-link").href = `mailto:${DAVID_EMAIL}?subject=${subjectAttach}&body=${bodyAttach}`;
-
-    // Fallback: email with TOML text pasted in body
-    const subjectBody = encodeURIComponent(`Courts monitor signup: ${name}`);
-    const bodyText = encodeURIComponent(`Hi David,\n\nPlease add me to the Ontario Courts Monitor. My configuration is below — save it as ${filename}.\n\n---\n\n${trimmed}\n\n---\n\nThanks,\n${name}`);
-    document.getElementById("email-body-link").href = `mailto:${DAVID_EMAIL}?subject=${subjectBody}&body=${bodyText}`;
-
-    const section = document.getElementById("output-section");
-    section.classList.add("visible");
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function copyToml() {
-    const text = document.getElementById("toml-output").textContent;
-    navigator.clipboard.writeText(text).then(() => {
-      const msg = document.getElementById("copy-msg");
-      msg.style.display = "inline";
-      setTimeout(() => msg.style.display = "none", 2000);
-    });
-  }
-
-  addRow();
-  addRow();
-  addRow();
-</script>
 </body>
 </html>

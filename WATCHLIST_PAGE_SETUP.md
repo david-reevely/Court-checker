@@ -135,10 +135,12 @@ GitHub secret with the new token it logs.
 
 ## Part D — Switching people over
 
-- Send Claire the page link. Once a few morning runs have gone through
-  cleanly, delete `clairebrownellcompanies.toml`. Until then it acts as a
-  fallback: if the export ever fails, she gets her old list instead of nothing.
-- Replace `signup.html` with a pointer to the page, or delete it.
+- Claire moved to the page on Nov. 21, 2026. Her old file,
+  `clairebrownellcompanies.toml`, was deleted on Dec. 6 after two weeks of
+  clean runs, so on a morning the export fails she gets no digest (you still
+  get the `Watchlist fetch failed` alert).
+- `signup.html`, the old form that built a config file to email to David,
+  now just points to the watchlist page.
 - Send other reporters the link. They sign in, set their name and preference,
   and add companies. Their first digest arrives the next weekday morning.
 

@@ -5,8 +5,9 @@
 # The single line  companies_source = "beat_companies"  is what switches it on.
 # Add or remove companies in the master companies.toml, not here.
 #
-# Claire's file (and any other reporter's) is unaffected: without that line,
-# a reporter file keeps using its own [[companies]] blocks exactly as before.
+# Any other reporter file is unaffected: without that line, a reporter file
+# keeps using its own [[companies]] blocks exactly as before. (Colleagues now
+# use the watchlist page instead of files; see WATCHLIST_PAGE_SETUP.md.)
 
 [reporter]
 name = "David Reevely"
