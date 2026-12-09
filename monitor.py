@@ -9,6 +9,7 @@ import json
 import os
 import smtplib
 import sys
+import traceback
 from datetime import datetime, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -102,6 +103,12 @@ def _normalize(text):
     return re.sub(r"[^A-Za-z0-9]+", " ", no_accents).upper().strip()
 
 
+def _phrase_in(phrase_norm, name):
+    """True if a normalized phrase appears in a party name as whole words:
+    "AIR CANADA" matches "AIR CANADA INC." but not "FAIR CANADA LTD."."""
+    return f" {phrase_norm} " in f" {_normalize(name)} "
+
+
 def search_parties(search_term, search_type_code, court_id):
     """
     Search for a party name in the Ontario courts index.
@@ -141,7 +148,8 @@ def search_parties(search_term, search_type_code, court_id):
         # (spaces AND hyphens, etc.) and OR-matches the resulting words. So
         # "HYDRO-QUEBEC" matches any party containing "HYDRO" *or* "QUEBEC".
         # For any multi-word term we post-filter to require all the words to
-        # appear together as a contiguous phrase in the party name.
+        # appear together as a contiguous phrase of whole words in the party
+        # name, so "AIR CANADA" doesn't pick up "FAIR CANADA LTD.".
         #
         # Matching is done on a normalized form (accents folded, punctuation
         # collapsed to single spaces) so "HYDRO-QUEBEC", "HYDRO QUEBEC" and
@@ -153,7 +161,7 @@ def search_parties(search_term, search_type_code, court_id):
             if " " in phrase_norm:
                 batch = [
                     r for r in batch
-                    if phrase_norm in _normalize(
+                    if _phrase_in(phrase_norm,
                         r.get("partyHeader", {})
                          .get("partyActorInstance", {})
                          .get("displayName", "")
@@ -333,6 +341,22 @@ def _resolve_key(cache, prefix, kind, name):
     return exact
 
 
+def _previous_names(cache, prefix, current_terms, current_names):
+    """Names this reporter used to have for a company that now appears under a
+    new name: companies no longer on the list whose recorded search terms
+    overlap the new company's. Lets a rename (CloudMD to Kii Health, say) keep
+    its history instead of looking brand new and re-reporting every open case."""
+    start = f"{prefix}:terms:"
+    found = []
+    for k, terms in cache.items():
+        if not k.startswith(start):
+            continue
+        old = k[len(start):]
+        if old.lower() not in current_names and current_terms & set(terms):
+            found.append(old)
+    return sorted(found)
+
+
 def check_companies(companies, court_id, cache, cache_prefix, mode="full"):
     """
     Run all searches for a reporter's company list.
@@ -348,6 +372,7 @@ def check_companies(companies, court_id, cache, cache_prefix, mode="full"):
     findings = []
     errors = []
     notes = []
+    current_names = {c["name"].lower() for c in companies}
 
     for company in companies:
         name = company["name"]
@@ -359,15 +384,26 @@ def check_companies(companies, court_id, cache, cache_prefix, mode="full"):
 
         cache_key = _resolve_key(cache, cache_prefix, "company", name)
         terms_key = _resolve_key(cache, cache_prefix, "terms", name)
-        company_known = cache_key in cache
         current_terms = {_search_key(s.get("type", "contains"), s.get("term", ""))
                          for s in searches if s.get("term", "").strip()}
+
+        # A company that is new by name but shares search terms with one that
+        # has left the list is a rename: it inherits that company's history.
+        inherited_uuids, inherited_terms = set(), set()
+        if cache_key not in cache and terms_key not in cache:
+            for old in _previous_names(cache, cache_prefix, current_terms, current_names):
+                inherited_uuids |= set(cache.get(f"{cache_prefix}:company:{old}", []))
+                inherited_terms |= set(cache[f"{cache_prefix}:terms:{old}"])
+                print(f"  {name}: carrying over the history of {old} (same search terms)")
+        company_known = cache_key in cache or bool(inherited_terms)
 
         # Which search terms have already been run at least once. Before this
         # record existed, every term on an already-cached company counts as
         # seen, so switching this feature on never swallows a genuine new case.
         if terms_key in cache:
             seen_terms = set(cache[terms_key])
+        elif inherited_terms:
+            seen_terms = inherited_terms
         elif company_known:
             seen_terms = set(current_terms)
         else:
@@ -424,7 +460,7 @@ def check_companies(companies, court_id, cache, cache_prefix, mode="full"):
                 if entry not in all_cases[uuid]["parties"]:
                     all_cases[uuid]["parties"].append(entry)
 
-        known_uuids = set(cache.get(cache_key, []))
+        known_uuids = set(cache.get(cache_key, [])) | inherited_uuids
 
         baselined = set()
         newly_run = ran_ok - seen_terms
@@ -715,24 +751,42 @@ def main():
                 print(f"  Migrated {n} cache entries from {rep['migrate_from']} to {rep['cache_prefix']}")
 
         print(f"Checking {rep['name']} ({rep['label']}, {len(rep['companies'])} companies)...")
-        findings, errors, notes = check_companies(
-            rep["companies"], court_id, cache, rep["cache_prefix"], mode=rep["mode"]
-        )
-        if rep["shared_err"]:
-            errors.insert(0, rep["shared_err"])
-        total_findings += len(findings)
-        total_errors += len(errors)
+        # Work on a copy of this reporter's cache entries and fold it back only
+        # once their email has gone out. If the send fails, today's cases stay
+        # unrecorded and are reported on the next run, instead of being marked
+        # as reported and never sent.
+        prefix = rep["cache_prefix"] + ":"
+        rep_cache = {k: list(v) for k, v in cache.items() if k.startswith(prefix)}
+        try:
+            findings, errors, notes = check_companies(
+                rep["companies"], court_id, rep_cache, rep["cache_prefix"], mode=rep["mode"]
+            )
+            if rep["shared_err"]:
+                errors.insert(0, rep["shared_err"])
 
-        subject_suffix, plain_body, html_body = build_email_body(
-            findings, errors, run_time, rep["name"], notes=notes, edit_url=rep["edit_url"]
-        )
-        subject = f"{subject_prefix} {subject_suffix}"
+            subject_suffix, plain_body, html_body = build_email_body(
+                findings, errors, run_time, rep["name"], notes=notes, edit_url=rep["edit_url"]
+            )
+            subject = f"{subject_prefix} {subject_suffix}"
+        except Exception:
+            # One reporter's bad data mustn't stop everyone else's digest.
+            print(f"  ERROR checking {rep['label']}:\n{traceback.format_exc()}", file=sys.stderr)
+            continue
 
         try:
             send_email(smtp_cfg, smtp_pass, sender, rep["email"], subject, plain_body, html_body)
             print(f"  → {len(findings)} new case(s), {len(notes)} note(s), {len(errors)} error(s) — emailed to {rep['email']}")
         except Exception as e:
-            print(f"  ERROR sending to {rep['email']}: {e}", file=sys.stderr)
+            print(f"  ERROR sending to {rep['email']}: {e} (cases not recorded, "
+                  f"so they will be reported on the next run)", file=sys.stderr)
+            continue
+
+        total_findings += len(findings)
+        total_errors += len(errors)
+        cache.update(rep_cache)
+        # Save after each reporter, so a crash later in the run can't make the
+        # reporters already emailed get the same cases again tomorrow.
+        save_cache(cache)
 
     save_cache(cache)
 
@@ -741,8 +795,9 @@ def main():
     if sheet_err and admin_email:
         body = (f"The courts monitor could not read the reporters' watchlists today, "
                 f"so self-serve reporters were not emailed.\n\n{sheet_err}\n\n"
-                f"Check the export script's deployment and the COURTS_EXPORT_URL / "
-                f"COURTS_EXPORT_TOKEN secrets, then re-run the workflow.\n")
+                f"Check the export script's deployment and COURTS_EXPORT_URL / "
+                f"COURTS_EXPORT_TOKEN in env.sh on the Pi, then run run_on_pi.sh "
+                f"there to send today's digests.\n")
         try:
             send_email(smtp_cfg, smtp_pass, sender, admin_email,
                        f"{subject_prefix} Watchlist fetch failed", body,

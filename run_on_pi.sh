@@ -11,8 +11,29 @@
 
 cd "$(dirname "$0")" || exit 1
 
+PI_GIT=(git -c user.name="courts-monitor (Pi)" -c user.email="david.reevely@thelogic.co")
+
 if ! git pull --rebase --autostash --quiet origin main; then
-    echo "WARNING: git pull failed; running with the local copy"
+    if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+        # The rebase hit a conflict. Usually that's cache.json: a push from
+        # here failed, then the backup GitHub workflow pushed its own cache.
+        # Undo the rebase so the repo isn't left stuck mid-way, then merge
+        # instead, resolving cache.json as the union of both sides.
+        git rebase --abort
+        if "${PI_GIT[@]}" merge --quiet --no-edit origin/main >/dev/null 2>&1; then
+            echo "Merged GitHub's changes after a rebase conflict"
+        elif [ "$(git diff --name-only --diff-filter=U)" = "cache.json" ] \
+                && ./venv/bin/python3 merge_cache.py; then
+            git add cache.json
+            "${PI_GIT[@]}" commit --quiet --no-edit
+            echo "cache.json changed both here and on GitHub; merged the two"
+        else
+            git merge --abort 2>/dev/null
+            echo "WARNING: git pull failed (conflict outside cache.json); running with the local copy"
+        fi
+    else
+        echo "WARNING: git pull failed; running with the local copy"
+    fi
 fi
 
 echo "Run started $(date '+%Y-%m-%d %H:%M %Z')"
@@ -23,8 +44,7 @@ rc=$?
 # was emailed, and must not be reported again tomorrow.
 # "-- cache.json" commits that file alone, even if other edits are staged.
 if ! git diff --quiet HEAD -- cache.json; then
-    git -c user.name="courts-monitor (Pi)" -c user.email="david.reevely@thelogic.co" \
-        commit --quiet -m "Update courts cache [skip ci]" -- cache.json
+    "${PI_GIT[@]}" commit --quiet -m "Update courts cache [skip ci]" -- cache.json
     if ! git push --quiet origin main; then
         echo "WARNING: cache push failed; it goes up with the next run"
     fi

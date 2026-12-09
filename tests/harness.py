@@ -86,6 +86,11 @@ def fake_get(url, params=None, headers=None, timeout=None):
     raise AssertionError('unexpected url ' + url)
 
 SENT = []
+FAIL_TO = set()   # addresses whose email "fails" to send
+def _fake_send(cfg, pw, sender, to, subj, plain, html):
+    if to in FAIL_TO: raise OSError('SMTP down (test)')
+    SENT.append((to, subj, plain, html))
+
 def run(label, configured=True):
     SENT.clear()
     os.environ['SMTP_PASS'] = 'x'
@@ -96,7 +101,7 @@ def run(label, configured=True):
     spec = importlib.util.spec_from_file_location('monitor', os.path.join(WORK, 'monitor.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     m.requests = types.SimpleNamespace(get=fake_get)
-    m.send_email = lambda cfg, pw, sender, to, subj, plain, html: SENT.append((to, subj, plain, html))
+    m.send_email = _fake_send
     print(f'\n===== {label} =====')
     m.main()
     for to, subj, plain, html in SENT:

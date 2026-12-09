@@ -105,7 +105,8 @@ def count_matches(term, stype, court_id):
             data = fetch_page(term, type_code, court_id, page=page)
         for r in data.get("_embedded", {}).get("results", []):
             n = r.get("partyHeader", {}).get("partyActorInstance", {}).get("displayName", "")
-            if phrase_norm in _normalize(n):
+            # Whole words only, as the monitor matches.
+            if f" {phrase_norm} " in f" {_normalize(n)} ":
                 filtered += 1
                 if n not in names:
                     names.append(n)

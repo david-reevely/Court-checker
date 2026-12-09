@@ -211,7 +211,8 @@ function testTerm(term, type) {
     let rows = first.rows.slice();
     const pages = Math.min(first.totalPages, 4);
     for (let p = 1; p < pages; p++) rows = rows.concat(queryCourts_(t, ty, p).rows);
-    names = rows.map(partyName_).filter(function (n) { return normalize_(n).indexOf(phrase) >= 0; });
+    // Whole words only, as the monitor matches ("AIR CANADA" but not "FAIR CANADA").
+    names = rows.map(partyName_).filter(function (n) { return (' ' + normalize_(n) + ' ').indexOf(' ' + phrase + ' ') >= 0; });
     count = names.length;
     atLeast = first.total > rows.length && count > 0;
   }

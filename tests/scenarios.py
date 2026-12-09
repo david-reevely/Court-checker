@@ -1,4 +1,4 @@
-"""Main scenario suite (24 checks). Usage, from the repo folder: python3 tests/scenarios.py"""
+"""Main scenario suite (31 checks). Usage, from the repo folder: python3 tests/scenarios.py"""
 import json, os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'harness.py')).read())
 
@@ -83,6 +83,43 @@ check('[Courts] Watchlist fetch failed' in [t[1] for t in SENT], 'admin alert se
 check('claire.brownell@thelogic.co' in out, 'Claire falls back to her file')
 check(out['claire.brownell@thelogic.co'][0] == '[Courts] Nothing new', 'fallback does not re-report')
 check(all(TOKEN not in t[2] and TOKEN not in t[3] for t in SENT), 'token never appears in any email')
+
+# 6. Jane's email fails to send: her new case must not be recorded, and goes out next run.
+EXPORT['mode'] = 'ok'
+add_case('shop-new3', 'SHOPIFY INC.')
+FAIL_TO.add('jane.jones@thelogic.co')
+out = run('6. Jane send fails')
+check('jane.jones@thelogic.co' not in out and 'shop-new3' not in cache()['sheet:jane.jones@thelogic.co:company:<b>Shopify</b>'],
+      'failed send: case not marked as reported')
+check('shop-new3' in cache()['sheet:pat.p@thelogic.co:company:Shopify'], 'failed send: other reporters still recorded')
+FAIL_TO.clear()
+out = run('6b. Jane send works again')
+check('CV-shop-new3' in out['jane.jones@thelogic.co'][1], 'case from the failed send is reported on the next run')
+
+# 7. Pat renames Shopify (same search term): history carries over, nothing re-reported.
+EXPORT['reporters'][2]['companies'][0]['name'] = 'Shopify (renamed)'
+out = run('7. Pat renames a company')
+check(out['pat.p@thelogic.co'][0] == '[Courts] Nothing new', 'renamed company does not re-report its open cases')
+check('sheet:pat.p@thelogic.co:company:Shopify (renamed)' in cache(), 'renamed company gets its own cache entry')
+
+# 8. Whole-word phrase match: "AIR CANADA" must not catch "FAIR CANADA LTD.".
+add_case('ac-1', 'AIR CANADA')
+add_case('fair-1', 'FAIR CANADA LTD.')
+EXPORT['reporters'][2]['companies'].append({'name': 'Air Canada', 'searches': [{'term': 'Air Canada', 'type': 'contains'}]})
+out = run('8. whole-word matching')
+s, plain, _ = out['pat.p@thelogic.co']
+check('CV-ac-1' in plain and 'CV-fair-1' not in plain, 'phrase matches whole words only')
+
+# 9. One reporter's bad data crashes their check: everyone else still gets a digest.
+with open(os.path.join(WORK, 'badcompanies.toml'), 'w') as f:
+    f.write('[reporter]\nname = "Bad"\nemail = "bad@thelogic.co"\n\n[[companies]]\nname = "Broken"\nsearches = [{ term = 5, type = "contains" }]\n')
+try:
+    out = run('9. one reporter crashes'); crashed = False
+except Exception:
+    crashed = True
+check(not crashed and 'bad@thelogic.co' not in out and {'jane.jones@thelogic.co', 'pat.p@thelogic.co', 'david.reevely@thelogic.co'} <= set(out),
+      'a crash in one reporter does not stop the others')
+os.remove(os.path.join(WORK, 'badcompanies.toml'))
 
 print()
 print('FAILURES:', FAILS if FAILS else 'none')

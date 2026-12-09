@@ -150,7 +150,9 @@ Since Dec. 7, 2026 the monitor runs on David's Raspberry Pi, from
 ```
 
 - `run_on_pi.sh` pulls the latest code and `cache.json`, runs the monitor,
-  then commits `cache.json` and pushes it back here.
+  then commits `cache.json` and pushes it back here. If `cache.json` changed
+  both on the Pi and on GitHub (a failed push followed by a manual workflow
+  run), `merge_cache.py` merges the two by taking the union.
 - `env.sh` (chmod 600, never committed) exports `GMAIL_APP_PASSWORD`,
   `COURTS_EXPORT_URL` and `COURTS_EXPORT_TOKEN`.
 - `cronwrap.sh` and cron-health's daily check email David if the run is
@@ -174,12 +176,18 @@ running.
   return an error)
 - Filters for Civil and Small Claims Court (Toronto), active cases only
 - For multi-word `contains` terms, post-filters so the full phrase must appear
+  as whole words (`AIR CANADA` matches `AIR CANADA INC.`, not `FAIR CANADA LTD.`)
 - Tracks every case UUID ever reported per reporter+company in `cache.json`
   as a permanent ledger -- UUIDs are only ever added, never removed, so a case
   that drops out of the API's result window and later reappears is not
   re-reported
+- If a company is renamed but keeps a search term, it inherits the old name's
+  ledger, so its open cases aren't reported again
 - Emails each reporter a digest: new cases if any, otherwise a "nothing new"
   confirmation; case titles and party names are HTML-escaped
+- Records a reporter's cases in `cache.json` only after their email is sent,
+  and saves after each reporter: a failed send means the cases go out on the
+  next run, and a crash part-way through doesn't re-send anyone's cases
 - Each case links directly to the Ontario courts portal
 
 ---
